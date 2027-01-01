@@ -1,4 +1,4 @@
-/* sq-camera-dial 1.0.0 — full-screen camera-dial menu for Squarespace 7.1
+/* sq-camera-dial 1.0.1 — full-screen camera-dial menu for Squarespace 7.1
    Reads its pages from a native Auto Layout list section on one page (default /dial-menu).
    Settings: window.sqCameraDial = { ... } above this script. API: window.SqCameraDial. */
 (function () {

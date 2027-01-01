@@ -1,4 +1,4 @@
-/* sq-camera-dial 1.0.0 — full-screen camera-dial menu for Squarespace 7.1
+/* sq-camera-dial 1.0.1 — full-screen camera-dial menu for Squarespace 7.1
    Every default sits in :where(), so a value set in Custom CSS wins without !important. */
 
 :where(.scd, .scd-trigger, .scd-vf) {
@@ -45,6 +45,9 @@ html.scd-open body {
 }
 .scd-trigger {
   margin-left: .75em;
+  /* Same colour as the native burger lines, which follow the header's section theme.
+     The mobile header does not pass that colour down, so read the theme variable. */
+  color: var(--scd-trigger-color, var(--navigationLinkColor, currentColor));
 }
 .scd-trigger--mobile {
   margin-left: auto;

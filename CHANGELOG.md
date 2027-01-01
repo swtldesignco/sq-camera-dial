@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1 (Dec 31, 2026)
+
+- Fix: on phones, the two lines in the header menu button took the body text colour and disappeared on dark headers. They now use the header's navigation link colour, the same as the native burger. New variable: `--scd-trigger-color`.
+
 ## 1.0.0 (Dec 31, 2026)
 
 First release. Built and tested on a client staging site.

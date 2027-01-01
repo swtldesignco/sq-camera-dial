@@ -6,9 +6,9 @@ photo on the other. Visitors turn the dial to pick a page.
 
 **Repo:** github.com/swtldesignco/sq-camera-dial
 **CDN:** https://cdn.jsdelivr.net/gh/swtldesignco/sq-camera-dial@1/sq-camera-dial.min.js
-**Version:** 1.0.0
+**Version:** 1.0.1
 **Dependencies:** none
-**Status:** Production (1.0.0, Dec 31, 2026)
+**Status:** Production (1.0.1, Dec 31, 2026)
 
 SWTL Design.
 
@@ -175,6 +175,7 @@ All CSS goes in Design → Custom CSS, as its own numbered section. Every defaul
 | --- | --- | --- |
 | `--scd-bg` | `#000` | Menu background. |
 | `--scd-ink` | `#f4f2ee` | Text, icons and ring. |
+| `--scd-trigger-color` | the header's navigation link colour | Colour of the two lines in the header menu button. It follows the section theme, like the native burger. |
 | `--scd-mute` | ink at 58% | Subtitles and hint. |
 | `--scd-line` | ink at 20% | Ring lines. |
 | `--scd-accent` | the site accent colour, lightened | Active badge, active tick, brackets. |
@@ -254,6 +255,7 @@ with controls for every main setting.
 | A page goes nowhere | The list item has no button link | Turn on **Button** for the list and set each item's link. |
 | A page has the wrong icon | Its title matched another word | Set it with `icons: { '/path': 'name' }`. |
 | No photo for a page | The list item has no image | Add an image to the item. |
+| Menu button lines invisible on a phone (1.0.0) | The mobile header does not pass the theme colour down | Fixed in 1.0.1. To force a colour, set `--scd-trigger-color` on `.scd-trigger`. |
 | Changes don't show after a release | jsDelivr cache | Purge the files (see Releases) and check in a private window. |
 
 ### Deployed on
