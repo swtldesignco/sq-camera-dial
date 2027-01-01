@@ -1,0 +1,14 @@
+# Changelog
+
+## 1.0.0 (Dec 31, 2026)
+
+First release. Built and tested on a client staging site.
+
+- Full-screen camera-dial menu: half split, dial bleeding off the left (or right) edge, page photo on the other half.
+- Pages come from a native Auto Layout list section on one hidden page (default `/dial-menu`).
+- Heroicons page badges (or mode-dial letters) along the radius; the name shows for the active page and on hover.
+- Endless turning like a camera dial (`loop: true`), each page shown once. `loop: false` gives end stops.
+- Page ticks run slightly past the ring's border.
+- Viewfinder-bracket or 6-blade aperture trigger and transition.
+- Scroll, drag, swipe, click and arrow keys. Focus trap, Esc to close, live region announcements.
+- Optional haptics and click sound. Reduced-motion support.
