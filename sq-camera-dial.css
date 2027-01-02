@@ -10,6 +10,7 @@
   --scd-font: var(--heading-font-font-family, inherit);
   --scd-fs: clamp(32px, 3.7vw, 60px);
   --scd-fs-mobile: 32px;
+  --scd-frame-weight: 3px;
   --scd-badge: 34px;
   --scd-badge-mobile: 28px;
   --scd-gap: 24px;
@@ -407,10 +408,27 @@ html.scd-open .scd-trigger .vfb path {
   height: var(--scd-arm, 30px);
   border: 0 solid var(--scd-accent);
 }
-.scd-vf i:nth-child(1) { left: 0; top: 0; border-width: 2px 0 0 2px; }
-.scd-vf i:nth-child(2) { right: 0; top: 0; border-width: 2px 2px 0 0; }
-.scd-vf i:nth-child(3) { right: 0; bottom: 0; border-width: 0 2px 2px 0; }
-.scd-vf i:nth-child(4) { left: 0; bottom: 0; border-width: 0 0 2px 2px; }
+/* Open frame weight: --scd-frame-weight. The brackets thin back to the trigger's 2px as they fold in. */
+.scd-vf i:nth-child(1) {
+  left: 0;
+  top: 0;
+  border-width: var(--scd-frame-weight) 0 0 var(--scd-frame-weight);
+}
+.scd-vf i:nth-child(2) {
+  right: 0;
+  top: 0;
+  border-width: var(--scd-frame-weight) var(--scd-frame-weight) 0 0;
+}
+.scd-vf i:nth-child(3) {
+  right: 0;
+  bottom: 0;
+  border-width: 0 var(--scd-frame-weight) var(--scd-frame-weight) 0;
+}
+.scd-vf i:nth-child(4) {
+  left: 0;
+  bottom: 0;
+  border-width: 0 0 var(--scd-frame-weight) var(--scd-frame-weight);
+}
 .scd-sr {
   position: absolute;
   width: 1px;

@@ -184,6 +184,7 @@ All CSS goes in Design → Custom CSS, as its own numbered section. Every defaul
 | `--scd-font` | site heading font | Page names. |
 | `--scd-fs` / `--scd-fs-mobile` | `clamp(32px, 3.7vw, 60px)` / `32px` | Size of the active page name. It shrinks by itself if the longest name would not fit. The hovered names are 55% of this size. |
 | `--scd-weight` / `--scd-weight-active` | `400` / `600` | Name weights. |
+| `--scd-frame-weight` | `3px` | Line weight of the brackets framing the open menu. They thin back to the button's 2px as they fold in. |
 | `--scd-badge` / `--scd-badge-mobile` | `34px` / `28px` | Icon badge size. |
 | `--scd-gap` / `--scd-gap-mobile` | `24px` / `16px` | Space between the badge and the name. |
 | `--scd-photo-dim-mobile` | `.3` | Photo opacity behind the dial on phones. |

@@ -477,7 +477,7 @@
   function bracketRect() {
     var t = visibleTrigger(), k = t.querySelector('svg').getBoundingClientRect().width / 32,
       a = t.querySelector('.c1').getBoundingClientRect(), z = t.querySelector('.c3').getBoundingClientRect();
-    return { l: a.left - k, t: a.top - k, w: z.right - a.left + 2 * k, h: z.bottom - a.top + 2 * k, arm: 8 * k };
+    return { l: a.left - k, t: a.top - k, w: z.right - a.left + 2 * k, h: z.bottom - a.top + 2 * k, arm: 8 * k, k: k };
   }
   function placeFrame(r, op) { vf.style.cssText = 'left:' + r.l + 'px;top:' + r.t + 'px;width:' + r.w + 'px;height:' + r.h + 'px;opacity:' + op + ';--scd-arm:' + (r.arm || 30) + 'px'; }
   function placeClose() {
@@ -532,10 +532,15 @@
       var ic = bracketRect(), fr = frameRect(), snap = { l: fr.l + 10, t: fr.t + 10, w: fr.w - 20, h: fr.h - 20 }, full = { l: 0, t: 0, w: innerWidth, h: innerHeight };
       var kf = want ? [{ clipPath: inset(ic), offset: 0 }, { clipPath: inset(snap), offset: .78 }, { clipPath: inset(full), offset: 1 }] : [{ clipPath: inset(full) }, { clipPath: inset(ic) }];
       var fk = want ? [Object.assign(px(ic), { offset: 0 }), Object.assign(px(snap), { offset: .78 }), Object.assign(px(fr), { offset: 1 })] : [px(fr), px(ic)];
-      var ak = want ? [{ width: ic.arm + 'px', height: ic.arm + 'px' }, { width: '30px', height: '30px' }] : [{ width: '30px', height: '30px' }, { width: ic.arm + 'px', height: ic.arm + 'px' }];
+      /* Arm length and line weight run between the trigger's brackets and the open frame. */
+      var fw = parseFloat(getComputedStyle(vf).getPropertyValue('--scd-frame-weight')) || 3, iw = 2 * ic.k;
+      var sides = [[1, 0, 0, 1], [1, 1, 0, 0], [0, 1, 1, 0], [0, 0, 1, 1]];
+      var bw = function (i, w) { return sides[i].map(function (on) { return on ? w + 'px' : '0'; }).join(' '); };
+      var small = function (i) { return { width: ic.arm + 'px', height: ic.arm + 'px', borderWidth: bw(i, iw) }; };
+      var big = function (i) { return { width: '30px', height: '30px', borderWidth: bw(i, fw) }; };
       vf.style.opacity = 1;
       running.push(nav.animate(kf, opt), vf.animate(fk, opt));
-      Array.prototype.forEach.call(vf.children, function (c) { running.push(c.animate(ak, opt)); });
+      Array.prototype.forEach.call(vf.children, function (c, i) { running.push(c.animate(want ? [small(i), big(i)] : [big(i), small(i)], opt)); });
       running[0].finished.then(function () { placeFrame(want ? fr : ic, want ? 1 : 0); done(); }).catch(function () {});
     } else {
       vf.style.opacity = 0;

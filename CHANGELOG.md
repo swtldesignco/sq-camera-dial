@@ -3,6 +3,7 @@
 ## 1.1.0 (Jan 1, 2027)
 
 - The menu button's four brackets now open out to the corners of the screen and fold back into the button on close. The close button shows the X alone.
+- The open frame brackets are 3px (the button's are 2px). New variable: `--scd-frame-weight`.
 - The "Scroll, drag or use the arrow keys" line pulses softly until the visitor first turns the dial. New setting: `hintPulse`.
 - Fix: dragging the dial with a mouse no longer selects the page names, and no longer starts the browser's own link drag.
 
