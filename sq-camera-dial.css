@@ -1,4 +1,4 @@
-/* sq-camera-dial 1.0.1 — full-screen camera-dial menu for Squarespace 7.1
+/* sq-camera-dial 1.1.0 — full-screen camera-dial menu for Squarespace 7.1
    Every default sits in :where(), so a value set in Custom CSS wins without !important. */
 
 :where(.scd, .scd-trigger, .scd-vf) {
@@ -136,6 +136,17 @@ html.scd-open body {
 .scd.is-shown {
   visibility: visible;
 }
+/* Dragging the dial must not select the page names. */
+.scd,
+.scd * {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.scd a,
+.scd img {
+  -webkit-user-drag: none;
+}
 .scd:focus {
   outline: none;
 }
@@ -145,6 +156,12 @@ html.scd-open body {
   color: var(--scd-ink);
   border-radius: 50%;
   background: rgba(0, 0, 0, .45);
+}
+/* The close button shows the X alone: the trigger's brackets are the ones framing the screen. */
+.scd-close .vfb path,
+html.scd-open .scd-trigger .vfb path {
+  opacity: 0;
+  transition: none;
 }
 .scd-shot {
   position: absolute;
@@ -361,6 +378,19 @@ html.scd-open body {
   color: var(--scd-mute);
   pointer-events: none;
 }
+.scd.is-shown:not(.is-turned) .scd-hint[data-pulse] {
+  animation: scd-hint-pulse 2.4s ease-in-out infinite;
+}
+@keyframes scd-hint-pulse {
+  0%,
+  100% {
+    opacity: .6;
+  }
+  50% {
+    opacity: 1;
+    color: var(--scd-ink);
+  }
+}
 .scd.is-m .scd-hint {
   top: 76px;
   bottom: auto;
@@ -373,8 +403,8 @@ html.scd-open body {
 }
 .scd-vf i {
   position: absolute;
-  width: 30px;
-  height: 30px;
+  width: var(--scd-arm, 30px);
+  height: var(--scd-arm, 30px);
   border: 0 solid var(--scd-accent);
 }
 .scd-vf i:nth-child(1) { left: 0; top: 0; border-width: 2px 0 0 2px; }

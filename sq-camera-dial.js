@@ -1,4 +1,4 @@
-/* sq-camera-dial 1.0.1 — full-screen camera-dial menu for Squarespace 7.1
+/* sq-camera-dial 1.1.0 — full-screen camera-dial menu for Squarespace 7.1
    Reads its pages from a native Auto Layout list section on one page (default /dial-menu).
    Settings: window.sqCameraDial = { ... } above this script. API: window.SqCameraDial. */
 (function () {
@@ -19,7 +19,8 @@
     iconStyle: 'icon',         // 'icon' | 'letter' (camera mode-dial letters)
     icons: {},                 // per page: { '/portraits': 'camera' } — a Heroicon name from the list below
     hideNativeNav: true,
-    hint: true,                // half-notch turn on first open per visit
+    hint: true,
+    hintPulse: true,           // the 'Scroll, drag or use the arrow keys' line pulses until the dial is first turned                // half-notch turn on first open per visit
     haptics: true,             // short vibration per notch (Android)
     sound: false,              // quiet click per notch
     breakpoint: 760,           // below this: phone layout
@@ -328,7 +329,7 @@
     cur = k;
     shutter.setAttribute('aria-label', 'Open ' + items[k].t);
     showPhoto(preview > -1 ? preview : k);
-    if (isOpen && readyToFeel) { live.textContent = items[k].t + ', ' + (k + 1) + ' of ' + N; detent(); }
+    if (isOpen && readyToFeel) { live.textContent = items[k].t + ', ' + (k + 1) + ' of ' + N; detent(); nav.classList.add('is-turned'); }
   }
   function showPhoto(k) {
     P.forEach(function (p, i) { p.classList.toggle('on', i === k); });
@@ -382,6 +383,8 @@
       var r = stage.getBoundingClientRect();
       return Math.atan2(e.clientY - r.top - geo.cy, e.clientX - r.left - geo.cx) * 180 / Math.PI;
     };
+    /* Stop the browser's own link and image drag, which would end the dial drag. */
+    stage.addEventListener('dragstart', function (e) { e.preventDefault(); });
     stage.addEventListener('pointerdown', function (e) {
       if (e.button !== 0 || e.target.closest('.scd-shutter')) return;
       var a = angleAt(e);
@@ -470,7 +473,13 @@
   /* ---------- Open / close ---------- */
   function frameRect() { var g = innerWidth < o.breakpoint ? 10 : 16; return { l: g, t: g, w: innerWidth - g * 2, h: innerHeight - g * 2 }; }
   function iconRect() { var r = visibleTrigger().getBoundingClientRect(), p = 6; return { l: r.left + p, t: r.top + p, w: r.width - p * 2, h: r.height - p * 2 }; }
-  function placeFrame(r, op) { vf.style.cssText = 'left:' + r.l + 'px;top:' + r.t + 'px;width:' + r.w + 'px;height:' + r.h + 'px;opacity:' + op; }
+  /* The outer edge of the trigger's four brackets, and their arm length, so the screen frame grows out of them and folds back into them. */
+  function bracketRect() {
+    var t = visibleTrigger(), k = t.querySelector('svg').getBoundingClientRect().width / 32,
+      a = t.querySelector('.c1').getBoundingClientRect(), z = t.querySelector('.c3').getBoundingClientRect();
+    return { l: a.left - k, t: a.top - k, w: z.right - a.left + 2 * k, h: z.bottom - a.top + 2 * k, arm: 8 * k };
+  }
+  function placeFrame(r, op) { vf.style.cssText = 'left:' + r.l + 'px;top:' + r.t + 'px;width:' + r.w + 'px;height:' + r.h + 'px;opacity:' + op + ';--scd-arm:' + (r.arm || 30) + 'px'; }
   function placeClose() {
     var r = visibleTrigger().getBoundingClientRect();
     closeBtn.style.cssText = 'left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px';
@@ -514,15 +523,19 @@
       running = [];
     };
     if (!nav.animate || !dur) {
-      placeFrame(want && o.icon === 'viewfinder' ? frameRect() : iconRect(), want && o.icon === 'viewfinder' ? 1 : 0);
+      placeFrame(want && o.icon === 'viewfinder' ? frameRect() : bracketRect(), want && o.icon === 'viewfinder' ? 1 : 0);
       done();
       return;
     }
     if (o.icon === 'viewfinder') {
-      var ic = iconRect(), fr = frameRect(), snap = { l: fr.l + 10, t: fr.t + 10, w: fr.w - 20, h: fr.h - 20 }, full = { l: 0, t: 0, w: innerWidth, h: innerHeight };
+      /* The trigger's brackets open out to the corners of the screen and fold back into the trigger on close. */
+      var ic = bracketRect(), fr = frameRect(), snap = { l: fr.l + 10, t: fr.t + 10, w: fr.w - 20, h: fr.h - 20 }, full = { l: 0, t: 0, w: innerWidth, h: innerHeight };
       var kf = want ? [{ clipPath: inset(ic), offset: 0 }, { clipPath: inset(snap), offset: .78 }, { clipPath: inset(full), offset: 1 }] : [{ clipPath: inset(full) }, { clipPath: inset(ic) }];
-      var fk = want ? [Object.assign(px(ic), { opacity: 1, offset: 0 }), Object.assign(px(snap), { opacity: 1, offset: .78 }), Object.assign(px(fr), { opacity: 1, offset: 1 })] : [Object.assign(px(fr), { opacity: 1 }), Object.assign(px(ic), { opacity: 0 })];
+      var fk = want ? [Object.assign(px(ic), { offset: 0 }), Object.assign(px(snap), { offset: .78 }), Object.assign(px(fr), { offset: 1 })] : [px(fr), px(ic)];
+      var ak = want ? [{ width: ic.arm + 'px', height: ic.arm + 'px' }, { width: '30px', height: '30px' }] : [{ width: '30px', height: '30px' }, { width: ic.arm + 'px', height: ic.arm + 'px' }];
+      vf.style.opacity = 1;
       running.push(nav.animate(kf, opt), vf.animate(fk, opt));
+      Array.prototype.forEach.call(vf.children, function (c) { running.push(c.animate(ak, opt)); });
       running[0].finished.then(function () { placeFrame(want ? fr : ic, want ? 1 : 0); done(); }).catch(function () {});
     } else {
       vf.style.opacity = 0;
@@ -557,6 +570,7 @@
       if (isOpen) loadPhotos();
       showPhoto(keep);
     }
+    hintEl.toggleAttribute('data-pulse', !!o.hintPulse);
     var ico = o.icon === 'aperture' ? 'aperture' : 'viewfinder';
     triggers.concat([closeBtn]).forEach(function (b) { b.setAttribute('data-scd-icon', ico); });
     if (isOpen) placeFrame(ico === 'viewfinder' ? frameRect() : iconRect(), ico === 'viewfinder' ? 1 : 0);

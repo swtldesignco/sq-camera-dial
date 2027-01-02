@@ -6,9 +6,9 @@ photo on the other. Visitors turn the dial to pick a page.
 
 **Repo:** github.com/swtldesignco/sq-camera-dial
 **CDN:** https://cdn.jsdelivr.net/gh/swtldesignco/sq-camera-dial@1/sq-camera-dial.min.js
-**Version:** 1.0.1
+**Version:** 1.1.0
 **Dependencies:** none
-**Status:** Production (1.0.1, Dec 31, 2026)
+**Status:** Production (1.1.0, Jan 1, 2027)
 
 SWTL Design.
 
@@ -23,8 +23,9 @@ SWTL Design.
 - Each page gets a small round icon on the dial. The page name shows for the active page
   and on hover. The large photo of the active (or hovered) page fills the other half.
 - The dial turns endlessly, like a camera dial. Each page shows once.
-- The menu button is a viewfinder-bracket icon (or a 6-blade aperture) that expands into
-  the full-screen menu.
+- The menu button is a viewfinder-bracket icon (or a 6-blade aperture). Its four brackets
+  open out to the corners of the screen as the menu opens, and fold back into the button
+  as it closes. The close button shows the X alone.
 - Scroll, drag, swipe, click and the arrow keys all turn the dial. Esc closes it.
 - The menu opens on the page the visitor is on.
 - In the editor, the plugin does nothing and the native navigation works as before.
@@ -120,6 +121,7 @@ window.sqCameraDial = {
 | `ring` | `false` | `true`, `false` | Show the brand ring. |
 | `hideNativeNav` | `true` | `true`, `false` | Hide the native header navigation and burger. |
 | `hint` | `true` | `true`, `false` | Turn the dial half a notch on the first open of each visit, to show it turns. |
+| `hintPulse` | `true` | `true`, `false` | The "Scroll, drag or use the arrow keys" line pulses softly until the visitor first turns the dial. |
 | `haptics` | `true` | `true`, `false` | Short vibration on each notch (Android). |
 | `sound` | `false` | `true`, `false` | Quiet click on each notch. |
 | `breakpoint` | `760` | px | Below this width the phone layout is used. |
@@ -180,7 +182,7 @@ All CSS goes in Design → Custom CSS, as its own numbered section. Every defaul
 | `--scd-line` | ink at 20% | Ring lines. |
 | `--scd-accent` | the site accent colour, lightened | Active badge, active tick, brackets. |
 | `--scd-font` | site heading font | Page names. |
-| `--scd-fs` / `--scd-fs-mobile` | `clamp(32px, 3.7vw, 60px)` / `32px` | Size of the active page name. It shrinks by itself if the longest name would not fit. |
+| `--scd-fs` / `--scd-fs-mobile` | `clamp(32px, 3.7vw, 60px)` / `32px` | Size of the active page name. It shrinks by itself if the longest name would not fit. The hovered names are 55% of this size. |
 | `--scd-weight` / `--scd-weight-active` | `400` / `600` | Name weights. |
 | `--scd-badge` / `--scd-badge-mobile` | `34px` / `28px` | Icon badge size. |
 | `--scd-gap` / `--scd-gap-mobile` | `24px` / `16px` | Space between the badge and the name. |
